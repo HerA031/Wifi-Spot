@@ -7,6 +7,9 @@ const MapView = () => {
   const infoRef = useRef(null)
   const {ready, error}=useKakaoLoader()
 
+  console.log("API 로딩 상태:", ready)
+  console.log("API 오류:", error)
+
   useEffect(()=>{
     if(!ready) return
 
@@ -30,7 +33,7 @@ const MapView = () => {
   },[ready])
 
   return (
-    <div className='relative] h-full w-full'>
+    <div className='relative h-full w-full'>
       <div ref={mapRef} className='h-full w-full'/>
     </div>
   )
