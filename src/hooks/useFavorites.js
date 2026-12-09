@@ -13,11 +13,13 @@ const getStoredFavorites = () => {
     }
 }
 
-export const isSameSpot = (a, b) => {
+export const isSameSpot = (a, b) => (
+
     a?.name == b?.name &&
-        a?.lat == b?.lat &&
-        a?.lng == b?.lng
-}
+    a?.lat == b?.lat &&
+    a?.lng == b?.lng
+
+)
 
 
 const useFavorites = () => {
@@ -43,11 +45,11 @@ const useFavorites = () => {
 
     const remove = useCallback((spot) => {
         setFavorites((prev) => {
-            prev.filter((f) = !isSameSpot(f, spot))
+            return prev.filter((f) => !isSameSpot(f, spot))
         })
     }, [])
 
-    const toggle = useCallback(() => {
+    const toggle = useCallback((spot) => {
         setFavorites((prev) => {
             const exists = prev.some((f) => isSameSpot(f, spot))
 
@@ -62,8 +64,7 @@ const useFavorites = () => {
     }, [])
 
     const isFavorite = useCallback((spot) => {
-        favorites.some((f) =>
-            isSameSpot(f, spot))
+        return favorites.some((f) => isSameSpot(f, spot))
     }, [favorites])
 
 
